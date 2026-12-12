@@ -65,7 +65,13 @@ CS212_Conference_Session_Manager/
 ## Design Justification & Limitations
 
 - **Why These Structures & Bubble Sort:** `BST` provides fast ID-based lookup and ordered traversals (`In-Order`, `Pre-Order`, `Post-Order`), `Linked List` supports dynamic session schedule updates with `Bubble Sort` on smaller session lists, `Queue` (FIFO) preserves fair waitlist order with automatic promotion on cancellation, and `Stack` (LIFO) tracks completed sessions and enables `Undo`.
-- **Limitations:** Session and booking data reside in memory during runtime without persistent file/database storage, and time progression is simulated in discrete `+2 Hours` steps rather than real-time clocks.
+- **Limitations:** Session and booking data reside in memory during runtime without persistent file/database storage, and time progression is simulated in discrete `+2 Hours` steps rather than real-time clocks.-
+- ## Limitations
+
+- **In-Memory Storage Only:** All sessions, bookings, waiting lists, and completed session records are stored in memory during runtime without persistent file or database storage, so data resets when the program exits.
+- **Discrete Time Simulation:** Conference time advances in fixed `+2 Hours` steps rather than real-time system clock tracking.
+- **Unbalanced BST Skew Risk:** Inserting session IDs in strictly sorted order can degrade BST search/insertion from $O(\log n)$ average time to $O(n)$ in the worst case.
+-  
 ## Team Members & Contributions
 | # | Member Name | University ID | CRN | Role & Contribution |
 | :-: | :--- | :--- | :-: | :--- |
