@@ -22,24 +22,26 @@ CS212_Conference_Session_Manager/
 ├── Report/
 │   └── CS212_Project_Report.pdf
 ├── Screenshots/
-│   ├── Code_01_BST.png
-│   ├── Code_02_LinkedList.png
-│   ├── Code_03_Queue.png
-│   ├── Code_04_Stack.png
-│   ├── Code_05_Main_AutoPromotion.png
-│   ├── 01_Empty_States.png
-│   ├── 02_Invalid_Input.png
-│   ├── 03_Normal_CRUD.png
-│   ├── 04_Bubble_Sort.png
-│   ├── 05_BST_Traversals.png
-│   ├── 06_CheckIn_Guard.png
-│   ├── 07_Queue_Promotion.png
-│   ├── 08_Queue_Closed.png
-│   └── 09_Time_And_Stack.png
+│   ├── Main_Menu_And_Input_Validation.png
+│   ├── Empty_Waiting_Queue.png
+│   ├── Empty_Completed_Stack.png
+│   ├── Add_Sessions.png
+│   ├── Duplicate_Session_ID.png
+│   ├── BST_InOrder_Traversal.png
+│   ├── BST_PreOrder_Traversal.png
+│   ├── BST_PostOrder_Traversal.png
+│   ├── BST_Min_Max_Count.png
+│   ├── Bubble_Sort_Schedule.png
+│   ├── Update_And_Search_BST.png
+│   ├── Delete_And_View_All_Sessions.png
+│   ├── Book_And_CheckIn.png
+│   ├── Book_Queue_And_Cancel.png
+│   ├── CheckIn_And_Closed_Queue.png
+│   ├── Advance_Time_And_Stack.png
+│   ├── Extra_Test_01.png
+│   └── Extra_Test_02.png
 └── Tests/
     └── test_cases.txt
-```
-
 ## How to Setup, Compile & Run
 1. **Setup:** Download or clone the repository and open a terminal inside the `Source_Code/` folder:
    ```bash
