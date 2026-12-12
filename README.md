@@ -38,8 +38,8 @@ CS212_Conference_Session_Manager/
 │   ├── Book_Queue_And_Cancel.png
 │   ├── CheckIn_And_Closed_Queue.png
 │   ├── Advance_Time_And_Stack.png
-│   ├── Extra_Test_01.png
-│   └── Extra_Test_02.png
+│   
+│   
 └── Tests/
     └── test_cases.txt
 ## How to Setup, Compile & Run
