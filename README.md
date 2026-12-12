@@ -62,7 +62,10 @@ CS212_Conference_Session_Manager/
 * **3. Waiting Queue:** View attendees waiting for full sessions.
 * **4. Completed Sessions Stack:** View the latest finished session or run `Undo` to reopen it (LIFO `Stack`).
 * **5. Time Simulation:** Advance conference time (`+2 Hours`) to automatically close ended sessions and push them onto the `Stack`.
+## Design Justification & Limitations
 
+- **Why These Structures & Bubble Sort:** `BST` provides fast ID-based lookup and ordered traversals (`In-Order`, `Pre-Order`, `Post-Order`), `Linked List` supports dynamic session schedule updates with `Bubble Sort` on smaller session lists, `Queue` (FIFO) preserves fair waitlist order with automatic promotion on cancellation, and `Stack` (LIFO) tracks completed sessions and enables `Undo`.
+- **Limitations:** Session and booking data reside in memory during runtime without persistent file/database storage, and time progression is simulated in discrete `+2 Hours` steps rather than real-time clocks.
 ## Team Members & Contributions
 | # | Member Name | University ID | CRN | Role & Contribution |
 | :-: | :--- | :--- | :-: | :--- |
