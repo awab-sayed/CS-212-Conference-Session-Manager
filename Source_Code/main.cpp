@@ -6,7 +6,7 @@
 #include "linkedlist.h"
 #include "Stack.h"
 #include "Queue.h"
-#include "Booking.h"
+#include "booking.h"
 
 using namespace std;
 
@@ -180,12 +180,15 @@ void sessionsMenu() {
             int updatedStartHour = normalizeHour(readInt("New Start Hour: "));
             int updatedEndHour = normalizeHour(readInt("New End Hour: "));
 
-            if (updatedStartHour >= updatedEndHour || updatedEndHour > 23 ||
+            if (updatedStartHour < currentConferenceHour || updatedStartHour >= updatedEndHour || updatedEndHour > 23 ||
                 hasTreeTimeOverlap(sessionTree.root, updatedStartHour, updatedEndHour, targetSessionId)) {
                 cout << "Error: Invalid time or conflict!\n"; continue;
             }
             string updatedTimeSlot = formatTimeSlot(updatedStartHour, updatedEndHour);
             int updatedMaxSeats = readInt("New Max Seats: ");
+           if (updatedMaxSeats <= 0 || updatedMaxSeats < existingSession->enrolledCount) {
+                cout << "Error: Invalid max seats!\n"; continue;
+            }
             if (schedule.updateSession(targetSessionId, updatedTitle, updatedSpeaker, updatedTimeSlot, updatedMaxSeats)) {
                 existingSession->startHour = updatedStartHour;
                 existingSession->endHour = updatedEndHour;
@@ -199,6 +202,8 @@ void sessionsMenu() {
                     matchingBstNode->data.maxSeats = updatedMaxSeats;
                 }
                 cout << "Session updated!\n";
+            } else {
+                cout << "Error: Failed to update session!\n";
             }
         }
         else if (subMenuChoice == 9) {
@@ -206,6 +211,26 @@ void sessionsMenu() {
             if (schedule.removeByID(deleteSessionId)) {
                 sessionTree.remove(deleteSessionId);
                 bookings.removeBookingsBySession(deleteSessionId);
+
+                int queueSize = waitingQueue.size();
+                for (int i = 0; i < queueSize; i++) {
+                    Attendee queuedAttendee = waitingQueue.dequeue();
+                    if (queuedAttendee.requestedSessionID != deleteSessionId) {
+                        waitingQueue.enqueue(queuedAttendee);
+                    }
+                }
+
+                Stack tempStack(completedStack.capacity);
+                while (!completedStack.isEmpty()) {
+                    Session s = completedStack.pop();
+                    if (s.sessionID != deleteSessionId) {
+                        tempStack.push(s);
+                    }
+                }
+                while (!tempStack.isEmpty()) {
+                    completedStack.push(tempStack.pop());
+                }
+
                 cout << "Session deleted!\n";
             } else cout << "Session not found.\n";
         }
@@ -220,8 +245,11 @@ void sessionsMenu() {
                      << "Min Session ID : " << sessionTree.getMin()->data.sessionID << "\n"
                      << "Max Session ID : " << sessionTree.getMax()->data.sessionID << "\n";
             }
+  
         }
+        else if (subMenuChoice != 0){ cout << "Invalid choice!\n";}
     }
+   
 }
 
 
@@ -336,7 +364,9 @@ void bookingMenu() {
                     } else waitingQueue.enqueue(nextInQueue);
                 }
             }
+            
         }
+        else if (subMenuChoice != 0){ cout << "Invalid choice!\n";}
     }
 }
 
@@ -371,6 +401,7 @@ void queueMenu() {
             waitingQueue.setCapacity(readInt("New max capacity for Waiting Queue: "));
             cout << "Updated Queue Max: " << waitingQueue.capacity << "\n";
         }
+        else if (subMenuChoice != 0){ cout << "Invalid choice!\n";}
     }
 }
 
@@ -420,6 +451,7 @@ void stackMenu() {
             completedStack.setCapacity(readInt("New max capacity for Completed Stack: "));
             cout << "Updated Stack Max: " << completedStack.capacity << "\n";
         }
+        else if (subMenuChoice != 0){ cout << "Invalid choice!\n";}
     }
 }
 

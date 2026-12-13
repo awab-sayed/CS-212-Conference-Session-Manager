@@ -38,13 +38,15 @@ struct BookingManager {
         return false;
     }
 
-    void saveBooking(Attendee person) {
-        if (bookedCount < 200) {
-            bookedList[bookedCount] = person;
-            bookedCount++;
+    bool saveBooking(Attendee person) {
+        if (bookedCount >= 200) {
+            cout << "Error: Booking list is full (Max 200)!\n";
+            return false;
         }
+        bookedList[bookedCount] = person;
+        bookedCount++;
+        return true;
     }
-
     bool deleteBooking(int attendeeId, int sessionId) {
         int foundIndex = -1;
         for (int i = 0; i < bookedCount; i++) {
