@@ -74,6 +74,9 @@ struct Session {
         cout << "Status       : " << (isCompleted ? "Completed" : "Active") << "\n";
         cout << "----------------------------------------\n";
     }
+        bool hasAvailableSeats() {
+        return enrolledCount < maxSeats;
+    }
 };
 
 struct Attendee {

@@ -262,7 +262,7 @@ struct LinkedList
             return 1;
         if (s->isCompleted)
             return 2;
-        if (s->enrolledCount >= s->maxSeats)
+       if (!s->hasAvailableSeats())
             return 3;
 
         s->enrolledCount++;
@@ -343,7 +343,7 @@ struct LinkedList
 
         while (temp != nullptr)
         {
-            if (!temp->data.isCompleted && temp->data.enrolledCount < temp->data.maxSeats)
+            if (!temp->data.isCompleted && temp->data.hasAvailableSeats())
             {
                 temp->data.printInfo();
                 found = true;
